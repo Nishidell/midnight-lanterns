@@ -1,0 +1,347 @@
+/* --- Base Theme --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    /* Updated to the deep purple/blue gradient from your design */
+    background: linear-gradient(to bottom, #0b0f1c 0%, #1a173a 60%, #2d1b4e 100%);
+    overflow: hidden; 
+    font-family: 'Georgia', serif; /* A more elegant font for the vibe */
+}
+
+/* --- Scenery --- */
+#night-sky {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+}
+
+#moon {
+    position: absolute;
+    top: 50px;
+    right: 80px;
+    width: 80px;
+    height: 80px;
+    background: #ffebb3;
+    border-radius: 50%;
+    box-shadow: 0 0 40px 10px rgba(255, 235, 179, 0.4), inset -10px -10px 20px rgba(200, 150, 50, 0.2);
+    z-index: 2;
+}
+
+#landscape {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 25vh;
+    z-index: 5;
+    pointer-events: none; /* This ensures users can click "through" the hills to the sky */
+}
+
+.central-prompt {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 200, 100, 0.6);
+    font-size: 14px;
+    font-style: italic;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* --- The Modal --- */
+.hidden {
+    display: none !important;
+}
+
+#wish-modal, #read-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #0d0914;
+    border: 1px solid #d48a29;
+    border-radius: 15px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 0 30px rgba(212, 138, 41, 0.2);
+    position: relative;
+    color: #e8d0a9;
+}
+
+#close-btn, #close-read-btn {
+    position: absolute;
+    top: 15px; right: 20px;
+    background: none; border: none;
+    color: #d48a29; font-size: 24px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+#close-btn:hover, #close-read-btn:hover {
+    color: #fff;
+}
+.modal-header {
+    display: flex; justify-content: center; align-items: center; gap: 15px;
+    color: #d48a29; margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 18px; margin: 0; font-weight: normal; letter-spacing: 2px;
+}
+
+.modal-label {
+    display: block; margin-bottom: 15px; font-style: italic; font-size: 15px;
+}
+
+#thought-input {
+    width: 100%; height: 100px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 138, 41, 0.3);
+    border-radius: 8px;
+    padding: 15px; box-sizing: border-box;
+    color: #fff; font-family: 'Georgia', serif; font-size: 16px;
+    resize: none; outline: none;
+}
+
+#thought-input:focus {
+    border-color: #d48a29;
+    box-shadow: 0 0 10px rgba(212, 138, 41, 0.2);
+}
+
+.modal-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 15px; font-size: 14px; color: #888;
+}
+
+.modal-actions {
+    display: flex; gap: 15px;
+}
+
+#cancel-btn {
+    background: none; border: none; color: #d48a29; cursor: pointer; font-family: inherit;
+}
+
+#release-btn {
+    background: rgba(212, 138, 41, 0.1);
+    border: 1px solid #d48a29;
+    color: #d48a29;
+    padding: 8px 16px; border-radius: 5px;
+    cursor: pointer; font-family: inherit; transition: 0.3s;
+}
+
+#release-btn:hover {
+    background: #d48a29; color: #111; box-shadow: 0 0 15px #d48a29;
+}
+/* The Lantern Style!
+   We will generate these dynamically with JavaScript later, 
+   but this defines how they look and glow.
+*/
+/* --- The New Traditional Lantern --- */
+.lantern {
+    position: absolute;
+    width: 40px;  /* Changed back to a rectangular width */
+    height: 65px; /* Taller height */
+    background: radial-gradient(circle at center, #ffecb3 0%, #ffb300 70%, #ff8f00 100%);
+    
+    /* Small pixel values give it slightly softened corners instead of an oval */
+    border-radius: 4px 4px 2px 2px; 
+    
+    box-shadow: 0 0 25px 10px rgba(255, 179, 0, 0.5), inset 0 -10px 20px rgba(230, 81, 0, 0.6);
+    cursor: pointer;
+    bottom: -80px; 
+    opacity: 0.9;
+    
+    /* Wooden rims on top and bottom for that classic paper lantern structure */
+    border-bottom: 4px solid #3e2723;
+    border-top: 3px solid #3e2723;
+    z-index: 10;
+}
+
+/* --- Continuous Drifting Animation --- */
+@keyframes driftUp {
+    /* Start slightly below the screen, angled slightly left */
+    0% { transform: translateY(100px) rotate(-5deg); opacity: 0; }
+    
+    /* Fade in fully as it enters the screen */
+    10% { opacity: 0.9; }
+    
+    /* Stay visible for the whole journey */
+    90% { opacity: 0.9; }
+    
+    /* Fade out right before it hits the very top, angled slightly right */
+    100% { transform: translateY(-110vh) rotate(5deg); opacity: 0; }
+}
+
+/* --- Dynamic Wind Currents --- */
+@keyframes driftLeft {
+    0% { transform: translate(0, 100px) rotate(-5deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.9; }
+    100% { transform: translate(-30vw, -110vh) rotate(-15deg); opacity: 0; }
+}
+
+@keyframes driftRight {
+    0% { transform: translate(0, 100px) rotate(5deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.9; }
+    100% { transform: translate(30vw, -110vh) rotate(15deg); opacity: 0; }
+}
+
+/* --- The Stars --- */
+
+.star {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%; /* Makes them perfectly round */
+    opacity: 0; /* They start invisible before the animation kicks in */
+    z-index: 0; /* Keeps them behind the lanterns */
+    animation: twinkle infinite alternate ease-in-out;
+}
+
+/* The twinkling effect */
+@keyframes twinkle {
+    0% { opacity: 0.1; transform: scale(0.8); }
+    100% { opacity: 0.8; transform: scale(1.2); box-shadow: 0 0 5px white; }
+}
+
+#anchor-container {
+    position: absolute;
+    bottom: 60px; 
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    /* NEW: Applies the idle animation. 
+       It takes 4 seconds to complete one full loop, easing in and out smoothly. */
+    animation: gentleBob 4s ease-in-out infinite;
+}
+
+#anchor-lantern {
+    width: 90px;
+    height: 140px; /* Made it taller to match the new rectangular proportion */
+    background: radial-gradient(circle at center, #ffecb3 0%, #ffb300 70%, #ff8f00 100%);
+    
+    /* Slightly softened corners */
+    border-radius: 6px 6px 3px 3px; 
+    
+    box-shadow: 0 0 40px 15px rgba(255, 179, 0, 0.5), inset 0 -15px 30px rgba(230, 81, 0, 0.5);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Thicker wooden rims for the large lantern */
+    border-bottom: 8px solid #3e2723;
+    border-top: 6px solid #3e2723;
+    
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+#anchor-lantern:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 60px 25px rgba(255, 179, 0, 0.7), inset 0 -15px 30px rgba(230, 81, 0, 0.7);
+}
+
+.anchor-text {
+    color: #5a3a11;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 15px;
+    pointer-events: none; /* Prevents text highlighting when clicking */
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* --- Read Modal Helpers --- */
+.text-center {
+    text-align: center;
+}
+
+.justify-center {
+    justify-content: center !important;
+}
+
+.read-text-display {
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.6;
+    margin: 30px 0;
+    word-wrap: break-word;
+    color: #fff;
+}
+
+.fade-warning {
+    font-style: italic;
+    color: #d48a29;
+    animation: pulseText 2s infinite alternate;
+}
+
+@keyframes pulseText {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+/* --- Idle Bobbing Animation --- */
+@keyframes gentleBob {
+    /* Notice we keep the translateX(-50%) so it stays centered! */
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-12px); } /* Floats up slightly */
+}
+
+/* --- Mobile Responsiveness (Phones & Small Tablets) --- */
+@media (max-width: 768px) {
+    
+    /* 1. Scale down the central anchor lantern */
+    #anchor-lantern {
+        width: 70px;
+        height: 110px;
+        border-bottom-width: 6px;
+        border-top-width: 4px;
+    }
+
+    #anchor-container {
+        bottom: 40px; /* Lower it slightly closer to the hills */
+    }
+
+    /* 2. Adjust the moon size and position */
+    #moon {
+        width: 60px;
+        height: 60px;
+        top: 30px;
+        right: 30px;
+    }
+
+    /* 3. Lower the landscape height so it doesn't eat up screen space */
+    #landscape {
+        height: 20vh;
+    }
+
+    /* 4. Tweak the modals for touch screens */
+    .modal-content {
+        padding: 20px;
+        width: 95%; /* Use almost the full width of the phone */
+    }
+
+    #thought-input {
+        height: 80px; /* Shorter so the phone keyboard doesn't hide the buttons */
+        font-size: 14px;
+    }
+
+    .modal-header h2 {
+        font-size: 16px;
+    }
+
+    .read-text-display {
+        font-size: 16px;
+        margin: 20px 0;
+    }
+}
